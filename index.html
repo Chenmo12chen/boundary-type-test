@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d47d7">
+  <meta name="description" content="8 个关系瞬间，测出你的关系边界类型。无需登录，答案不会上传。">
+  <meta property="og:title" content="你的关系边界，是哪一种？">
+  <meta property="og:description" content="8 个关系瞬间，看见你如何靠近，也如何保护自己。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d47d7'/%3E%3Cpath d='M8 38h48' stroke='%23ff4b31' stroke-width='5'/%3E%3Ccircle cx='23' cy='38' r='7' fill='%23fff5df'/%3E%3Ccircle cx='42' cy='38' r='7' fill='%23fff5df'/%3E%3C/svg%3E">
+  <title>你的关系边界，是哪一种？| 边界观察室</title>
+  <style>
+    :root {
+      --blue: #0d47d7;
+      --blue-deep: #0733a5;
+      --red: #ff4b31;
+      --paper: #fff7e8;
+      --paper-deep: #f1e6ce;
+      --yellow: #ffd43b;
+      --ink: #111111;
+      --muted: #5f5a50;
+      --line: rgba(17, 17, 17, 0.22);
+      --white-line: rgba(255, 247, 232, 0.3);
+      --sans: "Arial Narrow", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --display: Impact, Haettenschweiler, "Arial Narrow Bold", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 300px;
+      background: var(--blue);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      background: var(--blue);
+    }
+
+    button,
+    a {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .app {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--blue);
+    }
+
+    .masthead {
+      min-height: 72px;
+      padding: 0 clamp(18px, 3.5vw, 54px);
+      border-bottom: 1px solid var(--white-line);
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: clamp(18px, 4vw, 64px);
+      color: var(--paper);
+    }
+
+    .brand {
+      width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      position: relative;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      top: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .brand-mark::before {
+      left: 4px;
+    }
+
+    .brand-mark::after {
+      right: 4px;
+    }
+
+    .masthead-title {
+      color: rgba(255, 247, 232, 0.64);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .phase {
+      min-width: 82px;
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .main {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .screen {
+      min-height: calc(100vh - 72px);
+      min-height: calc(100svh - 72px);
+      animation: screen-in 360ms ease both;
+    }
+
+    .welcome {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(420px, 0.88fr) minmax(460px, 1.12fr);
+      background: var(--paper);
+    }
+
+    .welcome-copy {
+      z-index: 2;
+      min-height: 100%;
+      padding: clamp(46px, 7vw, 94px) clamp(34px, 6vw, 98px) clamp(30px, 5vw, 62px) clamp(26px, 6vw, 86px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--paper);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 76px) 100%, 0 100%);
+    }
+
+    .kicker {
+      margin: 0 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "02";
+      width: 33px;
+      height: 33px;
+      border: 2px solid var(--blue);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(50px, 5.1vw, 73px);
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    h1 span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    h1 .title-accent {
+      width: max-content;
+      max-width: 100%;
+      position: relative;
+      z-index: 0;
+      color: var(--blue);
+    }
+
+    h1 .title-accent::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -12px;
+      bottom: 3px;
+      left: -7px;
+      height: 17px;
+      background: var(--yellow);
+      transform: rotate(-1.3deg);
+    }
+
+    .intro {
+      max-width: 500px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    .welcome-actions {
+      margin-top: 35px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .primary {
+      min-height: 56px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--red);
+      color: var(--paper);
+      box-shadow: 7px 7px 0 var(--ink);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 900;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .primary:hover {
+      transform: translate(-2px, -2px);
+      background: #ff5b43;
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .primary:active {
+      transform: translate(5px, 5px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .primary svg {
+      width: 19px;
+      height: 19px;
+      flex: none;
+    }
+
+    .test-note {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+
+    .hero {
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--blue);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 247, 232, 0.17) 1px, transparent 1px),
+        linear-gradient(rgba(255, 247, 232, 0.12) 1px, transparent 1px);
+      background-size: 12.5% 100%, 100% 25%;
+      pointer-events: none;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-caption {
+      position: absolute;
+      z-index: 2;
+      right: 26px;
+      bottom: 24px;
+      left: 26px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-sticker {
+      position: absolute;
+      z-index: 3;
+      width: 126px;
+      height: 126px;
+      top: 50%;
+      right: clamp(28px, 5vw, 74px);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 18px;
+      line-height: 0.9;
+      text-align: center;
+      transform: translateY(-50%) rotate(8deg);
+      mix-blend-mode: normal;
+    }
+
+    .hero-sticker strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 43px;
+      font-weight: 900;
+    }
+
+    .red-boundary {
+      position: absolute;
+      z-index: 4;
+      width: 48%;
+      height: 3px;
+      top: 24%;
+      right: -5%;
+      background: var(--red);
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+
+    .welcome-foot {
+      z-index: 3;
+      position: absolute;
+      right: clamp(24px, 5vw, 78px);
+      bottom: clamp(20px, 4vw, 46px);
+      left: clamp(24px, 5vw, 78px);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .welcome-foot span:first-child {
+      padding: 6px 9px;
+      background: var(--blue-deep);
+    }
+
+    .quiz {
+      padding: clamp(28px, 4vw, 52px) clamp(20px, 6vw, 88px) clamp(28px, 4vw, 54px);
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 247, 232, 0.09) 50%, transparent calc(50% + 1px)),
+        var(--blue);
+      color: var(--paper);
+    }
+
+    .quiz-grid {
+      width: min(1280px, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(170px, 0.34fr) minmax(0, 1fr);
+      gap: clamp(34px, 7vw, 104px);
+      align-items: center;
+    }
+
+    .quiz-side {
+      align-self: stretch;
+      padding: 8px 0 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .index-lockup {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: var(--yellow);
+      font-family: var(--display);
+      line-height: 0.8;
+    }
+
+    .index-number {
+      font-size: clamp(92px, 13vw, 190px);
+      font-weight: 900;
+    }
+
+    .index-total {
+      padding-top: 9px;
+      color: rgba(255, 247, 232, 0.62);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .progress-rail {
+      width: 100%;
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+    }
+
+    .progress-cell {
+      height: 5px;
+      background: rgba(255, 247, 232, 0.2);
+      transition: background 220ms ease;
+    }
+
+    .progress-cell.is-done {
+      background: var(--red);
+    }
+
+    .progress-cell.is-current {
+      background: var(--yellow);
+    }
+
+    .quiz-side-note {
+      max-width: 190px;
+      margin: 26px 0 0;
+      color: rgba(255, 247, 232, 0.62);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .quiz-stage {
+      min-width: 0;
+    }
+
+    .quiz-eyebrow {
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: rgba(255, 247, 232, 0.72);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .back-button {
+      width: 43px;
+      height: 43px;
+      padding: 0;
+      border: 1px solid rgba(255, 247, 232, 0.42);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .back-button:hover {
+      background: var(--paper);
+      color: var(--blue);
+    }
+
+    .back-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .question-wrap.is-changing {
+      animation: question-in 250ms ease both;
+    }
+
+    .question-title {
+      max-width: 880px;
+      min-height: 2.6em;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(30px, 3.3vw, 49px);
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .options {
+      margin-top: clamp(24px, 3.4vw, 42px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .option {
+      min-height: 86px;
+      padding: 15px 17px;
+      border: 1px solid rgba(255, 247, 232, 0.46);
+      border-radius: 0;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: center;
+      gap: 12px;
+      background: rgba(8, 48, 177, 0.26);
+      color: var(--paper);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .option:nth-child(2),
+    .option:nth-child(8) {
+      background: rgba(255, 247, 232, 0.09);
+    }
+
+    .option:hover {
+      border-color: var(--yellow);
+      background: var(--yellow);
+      color: var(--ink);
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 var(--red);
+    }
+
+    .option:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--red);
+    }
+
+    .option-letter {
+      width: 31px;
+      height: 31px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .option-text {
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.6;
+    }
+
+    .quiz-hint {
+      margin: 18px 0 0;
+      color: rgba(255, 247, 232, 0.55);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .result {
+      min-height: calc(100vh - 72px);
+      min-height: calc(100svh - 72px);
+      display: grid;
+      grid-template-columns: minmax(330px, 0.78fr) minmax(0, 1.22fr);
+      background: var(--paper);
+    }
+
+    .result-poster {
+      min-height: 100%;
+      padding: clamp(32px, 5vw, 74px) clamp(25px, 4vw, 58px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--blue);
+      color: var(--paper);
+    }
+
+    .result-poster::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 170px;
+      height: 170px;
+      right: -46px;
+      bottom: 92px;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+    }
+
+    .result-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .result-code {
+      position: relative;
+      z-index: 1;
+      margin: clamp(35px, 6vw, 80px) 0 0;
+      color: var(--yellow);
+      font-family: var(--display);
+      font-size: clamp(150px, 21vw, 310px);
+      font-weight: 900;
+      line-height: 0.72;
+      letter-spacing: 0;
+    }
+
+    .result-name-wrap {
+      position: relative;
+      z-index: 1;
+      margin-top: 52px;
+    }
+
+    .result-label {
+      margin: 0 0 8px;
+      color: rgba(255, 247, 232, 0.64);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .result-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.2vw, 76px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .result-english {
+      margin: 12px 0 0;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .result-tags {
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 247, 232, 0.48);
+      color: var(--paper);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .result-content {
+      min-width: 0;
+      max-height: calc(100vh - 72px);
+      max-height: calc(100svh - 72px);
+      padding: clamp(28px, 4.4vw, 62px) clamp(24px, 5vw, 80px) 34px;
+      overflow: auto;
+      background:
+        linear-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 44px;
+      scrollbar-width: thin;
+    }
+
+    .result-content-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .result-index {
+      margin: 0;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .result-index strong {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--display);
+      font-size: 46px;
+      line-height: 0.9;
+    }
+
+    .score-list {
+      width: min(270px, 47%);
+      display: grid;
+      gap: 8px;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 17px;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .score-track {
+      height: 5px;
+      overflow: hidden;
+      background: rgba(17, 17, 17, 0.12);
+    }
+
+    .score-track span {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      background: var(--score-color, var(--blue));
+      transform-origin: left;
+      animation: bar-grow 650ms ease both;
+    }
+
+    .result-quote {
+      max-width: 760px;
+      margin: clamp(28px, 4vw, 48px) 0 0;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.5vw, 36px);
+      font-weight: 900;
+      line-height: 1.48;
+      text-wrap: balance;
+    }
+
+    .result-quote::before {
+      content: "“";
+      margin-right: 2px;
+      color: var(--red);
+    }
+
+    .result-quote::after {
+      content: "”";
+      margin-left: 2px;
+      color: var(--red);
+    }
+
+    .detail-grid {
+      margin-top: clamp(28px, 4vw, 48px);
+      border-top: 2px solid var(--ink);
+    }
+
+    .detail {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 20px;
+    }
+
+    .detail dt {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .detail dd {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .script-box {
+      margin-top: 22px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 13px;
+      background: var(--yellow);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .script-box svg {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+    }
+
+    .script-box strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .script-box p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .result-actions {
+      margin-top: 29px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-main,
+    .action-secondary {
+      min-height: 49px;
+      padding: 0 17px;
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .action-main {
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: var(--paper);
+    }
+
+    .action-secondary {
+      border: 1px solid var(--ink);
+      background: transparent;
+    }
+
+    .action-main svg,
+    .action-secondary svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .restart-button {
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .disclaimer {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .site-footer {
+      padding: 12px clamp(18px, 3.5vw, 54px);
+      border-top: 1px solid var(--white-line);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--blue-deep);
+      color: rgba(255, 247, 232, 0.66);
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 140;
+      left: 50%;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      max-width: calc(100vw - 38px);
+      padding: 11px 15px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+      font-size: 12px;
+      font-weight: 800;
+      transform: translate(-50%, 22px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .share-modal {
+      position: fixed;
+      z-index: 150;
+      inset: 0;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(6, 25, 83, 0.9);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .share-sheet {
+      width: min(420px, 100%);
+      max-height: calc(100vh - 40px);
+      max-height: calc(100svh - 40px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .share-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255, 247, 232, 0.42);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+    }
+
+    .modal-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .share-image {
+      width: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 156px);
+      max-height: calc(100svh - 156px);
+      display: block;
+      border: 1px solid rgba(255, 247, 232, 0.45);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+    }
+
+    .share-tip {
+      margin: 0;
+      color: rgba(255, 247, 232, 0.72);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @keyframes screen-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes question-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bar-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @media (max-width: 920px) {
+      .masthead-title {
+        display: none;
+      }
+
+      .masthead {
+        grid-template-columns: 1fr auto;
+      }
+
+      .welcome {
+        grid-template-columns: 1fr;
+        background: var(--blue);
+      }
+
+      .welcome-copy {
+        min-height: auto;
+        padding: 40px 24px 44px;
+        clip-path: none;
+      }
+
+      .hero {
+        min-height: 360px;
+        grid-row: 1;
+      }
+
+      .hero-sticker {
+        width: 100px;
+        height: 100px;
+        top: auto;
+        right: 20px;
+        bottom: 20px;
+        transform: rotate(7deg);
+      }
+
+      .hero-sticker strong {
+        font-size: 35px;
+      }
+
+      .hero-caption {
+        right: 18px;
+        bottom: 15px;
+        left: 18px;
+        font-size: 9px;
+      }
+
+      .red-boundary {
+        top: 20%;
+      }
+
+      .welcome-foot {
+        position: static;
+        padding: 16px 24px;
+        background: var(--blue-deep);
+      }
+
+      .quiz {
+        padding: 27px 20px 36px;
+        background: var(--blue);
+      }
+
+      .quiz-grid {
+        width: 100%;
+        display: block;
+      }
+
+      .quiz-side {
+        padding: 0;
+      }
+
+      .index-number {
+        font-size: 74px;
+      }
+
+      .progress-rail {
+        margin-top: 16px;
+      }
+
+      .quiz-side-note {
+        display: none;
+      }
+
+      .quiz-stage {
+        margin-top: 27px;
+      }
+
+      .question-title {
+        min-height: 3.8em;
+      }
+
+      .result {
+        display: block;
+      }
+
+      .result-poster {
+        min-height: 390px;
+        padding: 32px 24px;
+      }
+
+      .result-code {
+        margin-top: 38px;
+        font-size: 152px;
+      }
+
+      .result-name-wrap {
+        margin-top: 28px;
+      }
+
+      .result-title {
+        font-size: 54px;
+      }
+
+      .result-tags {
+        margin-top: 20px;
+      }
+
+      .result-content {
+        max-height: none;
+        overflow: visible;
+        padding: 33px 24px 38px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .masthead {
+        min-height: 62px;
+        padding: 0 18px;
+      }
+
+      .screen {
+        min-height: calc(100svh - 62px);
+      }
+
+      .brand {
+        font-size: 11px;
+      }
+
+      .brand-mark {
+        width: 22px;
+        height: 22px;
+      }
+
+      .brand-mark::before,
+      .brand-mark::after {
+        top: 7px;
+      }
+
+      .phase {
+        min-width: 65px;
+        font-size: 9px;
+      }
+
+      .welcome-copy {
+        padding: 31px 20px 36px;
+      }
+
+      .kicker {
+        margin-bottom: 18px;
+        gap: 9px;
+        font-size: 9px;
+      }
+
+      .kicker::before {
+        width: 27px;
+        height: 27px;
+        font-size: 9px;
+      }
+
+      h1 {
+        font-size: clamp(42px, 13vw, 57px);
+        line-height: 0.98;
+      }
+
+      h1 .title-accent::after {
+        bottom: 1px;
+        height: 10px;
+      }
+
+      .intro {
+        margin-top: 19px;
+        font-size: 14px;
+        line-height: 1.72;
+      }
+
+      .welcome-actions {
+        margin-top: 25px;
+        gap: 14px;
+      }
+
+      .primary {
+        min-height: 51px;
+        padding: 0 18px;
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: 300px;
+        max-height: 54vh;
+      }
+
+      .hero-sticker {
+        width: 84px;
+        height: 84px;
+        right: 16px;
+        bottom: 16px;
+        font-size: 13px;
+      }
+
+      .hero-sticker strong {
+        margin-bottom: 3px;
+        font-size: 28px;
+      }
+
+      .welcome-foot {
+        padding: 13px 20px;
+        font-size: 8px;
+      }
+
+      .quiz {
+        padding: 23px 16px 30px;
+      }
+
+      .quiz-eyebrow {
+        margin-bottom: 14px;
+        font-size: 9px;
+      }
+
+      .back-button {
+        width: 38px;
+        height: 38px;
+      }
+
+      .quiz-stage {
+        margin-top: 22px;
+      }
+
+      .question-title {
+        min-height: 4.2em;
+        font-size: clamp(25px, 7.4vw, 33px);
+        line-height: 1.38;
+      }
+
+      .options {
+        margin-top: 21px;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .option {
+        min-height: 66px;
+        padding: 11px 12px;
+        grid-template-columns: 29px 1fr;
+        gap: 10px;
+      }
+
+      .option-letter {
+        width: 27px;
+        height: 27px;
+        font-size: 10px;
+      }
+
+      .option-text {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .quiz-hint {
+        margin-top: 13px;
+      }
+
+      .result-poster {
+        min-height: 355px;
+        padding: 26px 20px;
+      }
+
+      .result-code {
+        margin-top: 27px;
+        font-size: 130px;
+      }
+
+      .result-name-wrap {
+        margin-top: 20px;
+      }
+
+      .result-label,
+      .result-english {
+        font-size: 9px;
+      }
+
+      .result-title {
+        font-size: 46px;
+      }
+
+      .result-content {
+        padding: 27px 20px 34px;
+      }
+
+      .result-content-head {
+        gap: 18px;
+      }
+
+      .score-list {
+        width: 57%;
+      }
+
+      .score-row {
+        grid-template-columns: 34px 1fr 14px;
+        gap: 6px;
+        font-size: 8px;
+      }
+
+      .result-quote {
+        margin-top: 25px;
+        font-size: 24px;
+        line-height: 1.55;
+      }
+
+      .detail-grid {
+        margin-top: 27px;
+      }
+
+      .detail {
+        grid-template-columns: 74px 1fr;
+        gap: 12px;
+        padding: 15px 0;
+      }
+
+      .detail dt {
+        font-size: 9px;
+      }
+
+      .detail dd {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .script-box {
+        padding: 17px 16px;
+        grid-template-columns: 24px 1fr;
+        gap: 10px;
+      }
+
+      .script-box svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .script-box p {
+        font-size: 14px;
+      }
+
+      .result-actions {
+        gap: 9px;
+      }
+
+      .action-main,
+      .action-secondary {
+        min-height: 47px;
+        padding: 0 13px;
+        font-size: 12px;
+      }
+
+      .site-footer {
+        padding: 12px 18px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero {
+        min-height: 250px;
+        max-height: 250px;
+      }
+
+      .welcome-copy {
+        padding-top: 22px;
+        padding-bottom: 25px;
+      }
+
+      .kicker {
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-size: 41px;
+      }
+
+      .intro {
+        margin-top: 14px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .welcome-actions {
+        margin-top: 19px;
+      }
+
+      .primary {
+        min-height: 47px;
+      }
+
+      .hero-sticker {
+        width: 76px;
+        height: 76px;
+      }
+
+      .hero-sticker strong {
+        font-size: 25px;
+      }
+
+      .welcome-foot {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app" data-screen="welcome">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>边界观察室 / BOUNDARY LAB</span>
+      </div>
+      <div class="masthead-title">Relationship boundary index · Issue 02</div>
+      <div class="phase" id="phase">Intro / 00</div>
+    </header>
+
+    <main class="main">
+      <section class="screen welcome" id="welcome">
+        <div class="welcome-copy">
+          <p class="kicker">一份关于靠近与退后的关系测试</p>
+          <h1>
+            <span>你的关系边界</span>
+            <span class="title-accent">是哪一种？</span>
+          </h1>
+          <p class="intro">8 个关系瞬间，看见你如何靠近，也如何保护自己。请选那个最像你真实反应、而不是最像“正确答案”的选项。</p>
+          <div class="welcome-actions">
+            <button class="primary" id="startButton" type="button">
+              开始测试
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+            <span class="test-note">约 2 分钟<br>不收集答案</span>
+          </div>
+        </div>
+
+        <div class="hero" aria-label="两把椅子隔着一道红色边界线相望">
+          <img src="assets/hero.jpg" alt="蓝色房间中，两把椅子隔着一道红色边界线相望">
+          <span class="red-boundary" aria-hidden="true"></span>
+          <div class="hero-sticker" aria-hidden="true"><span><strong>8</strong>MOMENTS</span></div>
+          <div class="hero-caption"><span>FIG. 01 — 靠近 / 留白</span><span>Boundary is not distance.</span></div>
+        </div>
+
+        <div class="welcome-foot">
+          <span>无需登录 · 本地计分</span>
+          <span>仅作趣味自我观察</span>
+        </div>
+      </section>
+
+      <section class="screen quiz" id="quiz" hidden>
+        <div class="quiz-grid">
+          <aside class="quiz-side">
+            <div>
+              <div class="index-lockup">
+                <span class="index-number" id="indexNumber">01</span>
+                <span class="index-total">/ 08</span>
+              </div>
+              <div class="progress-rail" id="progressRail" aria-hidden="true"></div>
+              <p class="quiz-side-note" id="questionKicker">先选第一反应。它通常比反复权衡更接近你。</p>
+            </div>
+            <p class="quiz-side-note">RELATIONSHIP<br>BOUNDARY INDEX<br>2026</p>
+          </aside>
+
+          <div class="quiz-stage">
+            <div class="quiz-eyebrow">
+              <button class="back-button" id="backButton" type="button" aria-label="返回上一题">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 19-7-7 7-7"></path>
+                  <path d="M19 12H5"></path>
+                </svg>
+              </button>
+              <span>选择更像你的真实反应</span>
+            </div>
+            <div class="question-wrap" id="questionWrap">
+              <h2 class="question-title" id="questionTitle"></h2>
+              <div class="options" id="options"></div>
+            </div>
+            <p class="quiz-hint">没有标准答案，也不会记录或上传你的选择。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen result" id="result" hidden>
+        <aside class="result-poster">
+          <div class="result-meta">
+            <span>Boundary type</span>
+            <span id="resultMetaCode">No. 01 / 04</span>
+          </div>
+          <div class="result-code" id="resultCode" aria-hidden="true">01</div>
+          <div class="result-name-wrap">
+            <p class="result-label">你的关系边界类型</p>
+            <h2 class="result-title" id="resultTitle"></h2>
+            <p class="result-english" id="resultEnglish"></p>
+            <div class="result-tags" id="resultTags"></div>
+          </div>
+        </aside>
+
+        <div class="result-content">
+          <div class="result-content-head">
+            <p class="result-index">Your reading<strong>08×</strong></p>
+            <div class="score-list" id="scoreList" aria-label="四种关系边界倾向得分"></div>
+          </div>
+
+          <p class="result-quote" id="resultQuote"></p>
+
+          <dl class="detail-grid" id="detailGrid"></dl>
+
+          <div class="script-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+              <path d="M8 9h8"></path>
+              <path d="M8 13h5"></path>
+            </svg>
+            <div>
+              <strong>下次可以这样说</strong>
+              <p id="resultScript"></p>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="action-main" id="shareCardButton" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                <circle cx="9" cy="9" r="2"></circle>
+                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path>
+              </svg>
+              生成结果卡
+            </button>
+            <button class="action-secondary" id="shareTestButton" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <path d="m16 6-4-4-4 4"></path>
+                <path d="M12 2v13"></path>
+              </svg>
+              分享测试
+            </button>
+            <button class="restart-button" id="restartButton" type="button">重新测一次</button>
+          </div>
+
+          <p class="disclaimer">本测试用于趣味自我观察，不构成心理诊断、医疗建议或关系决策依据。结果是倾向而非标签，你随时可以重新选择距离。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Chenmo12chen。欢迎分享原始链接与结果卡；请勿镜像、改写或商业销售。</span>
+      <span>答案仅在当前浏览器内计算 · 不收集、不上传</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="share-modal" id="shareModal" hidden>
+    <div class="share-sheet" role="dialog" aria-modal="true" aria-label="分享结果卡">
+      <div class="share-bar">
+        <span>YOUR BOUNDARY CARD</span>
+        <button class="modal-close" id="closeShareModal" type="button" aria-label="关闭结果卡">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <img class="share-image" id="shareImage" alt="关系边界测试结果卡">
+      <p class="share-tip">长按保存结果卡 · 分享原始测试链接，让朋友找到自己的边界类型</p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const TYPES = {
+        guardian: {
+          name: "清醒守门人",
+          english: "THE CLEAR GUARDIAN",
+          code: "01",
+          quote: "你不是难接近。你只是知道，门应该由自己来开。",
+          tags: ["边界清晰", "表达直接", "尊重空间"],
+          summary: "你对自己能接受什么、不能接受什么有明确感知。面对越界，你通常会及时说明，而不是先忍着再突然切断关系。",
+          gift: "你能把模糊的不舒服翻译成清楚的需要，也愿意尊重别人同样拥有拒绝和离开的权利。",
+          friction: "边界太像一堵随时待命的墙时，真正想靠近你的人也可能不知道从哪里敲门。",
+          compass: "别为了维持“我很独立”的形象，把所有脆弱都处理成不需要任何人。",
+          script: "这件事让我有点不舒服。我需要先停一下，晚点我们再把边界说清楚。",
+          action: "今天把一句含糊的“随便”换成具体偏好，例如“我今晚想独处，明晚可以聊”。",
+          scoreLabel: "守护"
+        },
+        buffer: {
+          name: "柔软缓冲带",
+          english: "THE GENTLE BUFFER",
+          code: "02",
+          quote: "你总先接住别人的情绪。别忘了，你的感受也需要一把椅子。",
+          tags: ["高共情", "会照顾", "关系敏感"],
+          summary: "你很擅长察觉空气里的情绪变化，也常主动替别人消化尴尬和冲突。你珍惜连接，但有时会把“理解对方”误当成“答应对方”。",
+          gift: "你能让人迅速感到安全、被听见，也知道关系里真正重要的那些细小信号。",
+          friction: "你容易在当下答应，事后才发现自己并不愿意；累积的委屈最后可能变成突然疏远。",
+          compass: "共情不等于无限让渡。你可以理解一个人，同时不替他承担后果。",
+          script: "我理解你现在很难受，但我今天没有余力接住这件事。我们可以明天再聊。",
+          action: "下一次想说“没事”时，先停三秒，再改成“我需要想一下，晚点回复你”。",
+          scoreLabel: "共情"
+        },
+        space: {
+          name: "自由留白者",
+          english: "THE OPEN SPACE",
+          code: "03",
+          quote: "你的靠近需要呼吸感。距离不是冷淡，是你恢复自己的方式。",
+          tags: ["需要独处", "节奏自主", "慢热观察"],
+          summary: "你对空间和节奏很敏感，关系过热、消息过密或期待过快时，你会本能地往后退一点。你需要先有自己的房间，才有余地邀请别人进来。",
+          gift: "你很少被群体节奏裹挟，能够独立判断，也会给关系留下不黏连、不催促的余地。",
+          friction: "压力下直接消失或用冷淡代替说明，容易让在意你的人把“你需要空间”理解成“你不在乎”。",
+          compass: "留白最好带一句说明。明确何时再联系，比你一个人默默退远更保护关系。",
+          script: "我现在需要一点独处时间，不是对你有意见。今晚十点前我会再联系你。",
+          action: "提前给自己留一个不被打扰的时段，并清楚告诉身边人：这段时间我需要留白。",
+          scoreLabel: "留白"
+        },
+        flexible: {
+          name: "弹性连接者",
+          english: "THE FLEXIBLE CONNECTOR",
+          code: "04",
+          quote: "你知道边界不是一道死线，而是两个人可以一起校准的距离。",
+          tags: ["善于协商", "弹性沟通", "关系共创"],
+          summary: "你既在意连接，也能意识到自己的限度。比起硬撑或突然抽离，你更愿意把真实需要说出来，再和对方一起找可执行的相处方式。",
+          gift: "你能在不攻击关系的前提下表达不同，也愿意根据情境调整距离，让边界保持清楚而有弹性。",
+          friction: "过度协商时，你可能把本应坚定的底线也拿去讨论，最后为“好沟通”一再延后自己的决定。",
+          compass: "协商适用于距离和方式，不适用于所有底线。有些答案不需要投票。",
+          script: "我愿意一起找办法，但这一点对我来说没有商量空间。我们可以讨论其他部分。",
+          action: "写下一件“可以商量”和一件“不能妥协”的事，下次沟通前先分清它们。",
+          scoreLabel: "协商"
+        }
+      };
+
+      const TYPE_ORDER = ["guardian", "buffer", "space", "flexible"];
+      const COLORS = ["#0d47d7", "#ff4b31", "#ffd43b", "#111111"];
+
+      const QUESTIONS = [
+        {
+          title: "朋友临时取消约会，但没说原因。你的第一反应更接近？",
+          options: [
+            { text: "先问对方是否还好，生怕自己忽略了什么", type: "buffer" },
+            { text: "可以取消，但我会问清下次还约不约", type: "guardian" },
+            { text: "松一口气，正好把晚上的时间还给自己", type: "space" },
+            { text: "直说有点失落，再一起商量下次安排", type: "flexible" }
+          ]
+        },
+        {
+          title: "有人连续追问你一段暂时不想谈的私事，你会？",
+          options: [
+            { text: "明确说现在不想聊，之后愿意再说", type: "guardian" },
+            { text: "先转移话题，尽量别让气氛变僵", type: "buffer" },
+            { text: "减少回复，等对方自己停下来", type: "space" },
+            { text: "告诉对方我能聊到哪里，哪些先不谈", type: "flexible" }
+          ]
+        },
+        {
+          title: "关系刚变得亲近一点，你发现自己最可能需要什么？",
+          options: [
+            { text: "一点自己的空间，确认节奏没有被推着走", type: "space" },
+            { text: "知道对方也需要我，而不只是我需要对方", type: "buffer" },
+            { text: "把彼此能接受的联系频率提前说清", type: "guardian" },
+            { text: "边相处边调整，不舒服了就直接说", type: "flexible" }
+          ]
+        },
+        {
+          title: "朋友再次开口借一笔你其实不想借的钱，你会？",
+          options: [
+            { text: "直接说不方便，不编一个更好听的理由", type: "guardian" },
+            { text: "心里很为难，还是先想办法帮一部分", type: "buffer" },
+            { text: "不马上回复，想清楚自己的承受范围", type: "space" },
+            { text: "说明我的限额和归还方式，看能否有别的办法", type: "flexible" }
+          ]
+        },
+        {
+          title: "对方回消息明显变慢，却还在发朋友圈。你更可能？",
+          options: [
+            { text: "察觉自己不安，但不靠连续追问确认关系", type: "flexible" },
+            { text: "反复想是不是自己做错了什么", type: "buffer" },
+            { text: "觉得很正常，我也不需要随时在线", type: "space" },
+            { text: "需要确认关系状态，不想靠猜测消耗自己", type: "guardian" }
+          ]
+        },
+        {
+          title: "在一群人里，你临时被安排了一个不想接的任务，你会？",
+          options: [
+            { text: "当场说明时间不够，请对方另找安排", type: "guardian" },
+            { text: "先接下，之后自己想办法挤时间", type: "buffer" },
+            { text: "找机会退出，尽量不再参与后续", type: "space" },
+            { text: "说清我能做哪一小部分，其他需要协作", type: "flexible" }
+          ]
+        },
+        {
+          title: "一段重要关系开始让你持续内耗时，你通常会？",
+          options: [
+            { text: "拉开一些距离，先恢复自己的判断", type: "space" },
+            { text: "找对方谈具体问题，不让不舒服长期积压", type: "flexible" },
+            { text: "继续体谅对方，想再给这段关系一点时间", type: "buffer" },
+            { text: "观察对方是否尊重我的底线，再决定去留", type: "guardian" }
+          ]
+        },
+        {
+          title: "如果只能用一句话形容你的边界，你更想选？",
+          options: [
+            { text: "可以靠近，但请先敲门", type: "guardian" },
+            { text: "我可以理解你，但不必成为你", type: "buffer" },
+            { text: "空间不是缺席，是我在场的方式", type: "space" },
+            { text: "边界不是墙，是我们可以一起校准的距离", type: "flexible" }
+          ]
+        }
+      ];
+
+      const app = document.getElementById("app");
+      const welcome = document.getElementById("welcome");
+      const quiz = document.getElementById("quiz");
+      const result = document.getElementById("result");
+      const phase = document.getElementById("phase");
+      const startButton = document.getElementById("startButton");
+      const backButton = document.getElementById("backButton");
+      const restartButton = document.getElementById("restartButton");
+      const indexNumber = document.getElementById("indexNumber");
+      const progressRail = document.getElementById("progressRail");
+      const questionKicker = document.getElementById("questionKicker");
+      const questionTitle = document.getElementById("questionTitle");
+      const questionWrap = document.getElementById("questionWrap");
+      const options = document.getElementById("options");
+      const resultMetaCode = document.getElementById("resultMetaCode");
+      const resultCode = document.getElementById("resultCode");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultEnglish = document.getElementById("resultEnglish");
+      const resultTags = document.getElementById("resultTags");
+      const scoreList = document.getElementById("scoreList");
+      const resultQuote = document.getElementById("resultQuote");
+      const detailGrid = document.getElementById("detailGrid");
+      const resultScript = document.getElementById("resultScript");
+      const shareCardButton = document.getElementById("shareCardButton");
+      const shareTestButton = document.getElementById("shareTestButton");
+      const shareModal = document.getElementById("shareModal");
+      const shareImage = document.getElementById("shareImage");
+      const closeShareModal = document.getElementById("closeShareModal");
+      const toast = document.getElementById("toast");
+
+      let currentQuestion = 0;
+      let answers = [];
+      let currentResultKey = null;
+      let toastTimer = null;
+      let modalReturnFocus = null;
+
+      function setScreen(name) {
+        app.dataset.screen = name;
+        welcome.hidden = name !== "welcome";
+        quiz.hidden = name !== "quiz";
+        result.hidden = name !== "result";
+        phase.textContent = name === "quiz"
+          ? `Question / ${String(currentQuestion + 1).padStart(2, "0")}`
+          : name === "result" ? "Result / 08" : "Intro / 00";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2300);
+      }
+
+      function renderProgress() {
+        progressRail.replaceChildren();
+        for (let i = 0; i < QUESTIONS.length; i += 1) {
+          const cell = document.createElement("span");
+          cell.className = "progress-cell";
+          if (i < currentQuestion) cell.classList.add("is-done");
+          if (i === currentQuestion) cell.classList.add("is-current");
+          progressRail.appendChild(cell);
+        }
+      }
+
+      function startTest() {
+        currentQuestion = 0;
+        answers = [];
+        currentResultKey = null;
+        renderQuestion();
+        setScreen("quiz");
+      }
+
+      function renderQuestion() {
+        const item = QUESTIONS[currentQuestion];
+        const kickerByStep = [
+          "先选第一反应。它通常比反复权衡更接近你。",
+          "留意你如何说出“不”，也如何说出“我需要”。",
+          "别选最理想的自己，选最常出现的自己。",
+          "越往后，越跟着真实的不舒服和松弛感走。"
+        ];
+
+        questionWrap.classList.remove("is-changing");
+        void questionWrap.offsetWidth;
+        questionWrap.classList.add("is-changing");
+        indexNumber.textContent = String(currentQuestion + 1).padStart(2, "0");
+        questionKicker.textContent = kickerByStep[Math.min(kickerByStep.length - 1, Math.floor(currentQuestion / 2))];
+        questionTitle.textContent = item.title;
+        backButton.style.visibility = currentQuestion === 0 ? "hidden" : "visible";
+        phase.textContent = `Question / ${String(currentQuestion + 1).padStart(2, "0")}`;
+        renderProgress();
+        options.replaceChildren();
+
+        item.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "option";
+          button.dataset.type = option.type;
+          button.innerHTML = `
+            <span class="option-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
+            <span class="option-text"></span>`;
+          button.querySelector(".option-text").textContent = option.text;
+          button.addEventListener("click", () => chooseAnswer(option.type));
+          options.appendChild(button);
+        });
+      }
+
+      function chooseAnswer(type) {
+        if (navigator.vibrate) navigator.vibrate(8);
+        answers[currentQuestion] = type;
+        if (currentQuestion < QUESTIONS.length - 1) {
+          currentQuestion += 1;
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      }
+
+      function calculateResult() {
+        const counts = Object.fromEntries(TYPE_ORDER.map((key) => [key, 0]));
+        answers.forEach((key) => {
+          if (counts[key] !== undefined) counts[key] += 1;
+        });
+        const max = Math.max(...Object.values(counts));
+        const tied = TYPE_ORDER.filter((key) => counts[key] === max);
+        return tied.length === 1 ? tied[0] : tied.find((key) => key === answers[answers.length - 1]) || tied[0];
+      }
+
+      function renderResult() {
+        currentResultKey = calculateResult();
+        const type = TYPES[currentResultKey];
+        const counts = Object.fromEntries(TYPE_ORDER.map((key) => [key, 0]));
+        answers.forEach((key) => {
+          if (counts[key] !== undefined) counts[key] += 1;
+        });
+
+        resultMetaCode.textContent = `No. ${type.code} / 04`;
+        resultCode.textContent = type.code;
+        resultTitle.textContent = type.name;
+        resultEnglish.textContent = type.english;
+        resultTags.innerHTML = type.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
+        resultQuote.textContent = type.quote;
+        resultScript.textContent = type.script;
+
+        scoreList.innerHTML = TYPE_ORDER.map((key, index) => {
+          const count = counts[key];
+          const percentage = Math.round((count / QUESTIONS.length) * 100);
+          const width = Math.max(8, percentage);
+          return `
+            <div class="score-row">
+              <span>${TYPES[key].scoreLabel}</span>
+              <span class="score-track"><span style="--value:${width}%;--score-color:${COLORS[index]}"></span></span>
+              <span>${count}</span>
+            </div>`;
+        }).join("");
+
+        const details = [
+          ["你的模式", type.summary],
+          ["你的优势", type.gift],
+          ["容易踩的坑", type.friction],
+          ["提醒自己", type.compass],
+          ["今日小练习", type.action]
+        ];
+        detailGrid.innerHTML = details.map(([label, value]) => `
+          <div class="detail">
+            <dt>${label}</dt>
+            <dd>${value}</dd>
+          </div>`).join("");
+
+        setScreen("result");
+      }
+
+      function goBack() {
+        if (currentQuestion === 0) return;
+        currentQuestion -= 1;
+        answers = answers.slice(0, currentQuestion);
+        renderQuestion();
+      }
+
+      function wrapText(ctx, text, maxWidth) {
+        const lines = [];
+        let line = "";
+        for (const char of text) {
+          const test = line + char;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = char;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawCardArtwork(ctx, type) {
+        ctx.fillStyle = "#0d47d7";
+        ctx.fillRect(0, 0, 1080, 575);
+
+        ctx.strokeStyle = "rgba(255,247,232,0.16)";
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= 1080; x += 135) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 575);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= 575; y += 143) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(1080, y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#ffd43b";
+        ctx.beginPath();
+        ctx.arc(914, 192, 108, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#ff4b31";
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(764, 302, 88, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fff7e8";
+        ctx.beginPath();
+        ctx.arc(748, 307, 37, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0733a5";
+        ctx.beginPath();
+        ctx.arc(963, 343, 48, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#ff4b31";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, 476);
+        ctx.quadraticCurveTo(300, 440, 565, 480);
+        ctx.quadraticCurveTo(790, 514, 1080, 468);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fff7e8";
+        ctx.fillRect(73, 64, 7, 7);
+        ctx.font = '900 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText("边界观察室", 96, 76);
+        ctx.font = '800 15px "Arial Narrow", "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = "rgba(255,247,232,0.68)";
+        ctx.fillText("RELATIONSHIP BOUNDARY INDEX / 08", 96, 101);
+
+        ctx.fillStyle = "rgba(255,247,232,0.74)";
+        ctx.font = '900 18px "Arial Narrow", "Microsoft YaHei", sans-serif';
+        ctx.fillText(`TYPE ${type.code} / 04`, 74, 520);
+
+        ctx.fillStyle = "#ffd43b";
+        ctx.font = '900 300px Impact, "Arial Narrow Bold", sans-serif';
+        ctx.fillText(type.code, 52, 390);
+      }
+
+      function createResultCard() {
+        const type = TYPES[currentResultKey];
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1440;
+        const ctx = canvas.getContext("2d");
+
+        drawCardArtwork(ctx, type);
+
+        ctx.fillStyle = "#fff7e8";
+        ctx.fillRect(0, 575, 1080, 865);
+        ctx.strokeStyle = "rgba(17,17,17,0.08)";
+        ctx.lineWidth = 2;
+        for (let y = 650; y < 1440; y += 53) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(1080, y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#111111";
+        ctx.font = '900 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText("你的关系边界类型", 74, 650);
+
+        ctx.fillStyle = "#0d47d7";
+        ctx.font = '900 92px "Songti SC", "STSong", "SimSun", serif';
+        ctx.fillText(type.name, 70, 756);
+
+        ctx.fillStyle = "#ff4b31";
+        ctx.fillRect(74, 786, 154, 10);
+
+        ctx.fillStyle = "#111111";
+        ctx.font = '900 17px "Arial Narrow", "Microsoft YaHei", sans-serif';
+        ctx.fillText(type.english, 74, 835);
+
+        ctx.fillStyle = "#111111";
+        ctx.font = '700 34px "Songti SC", "STSong", "SimSun", serif';
+        const quoteLines = wrapText(ctx, `“${type.quote}”`, 890);
+        quoteLines.slice(0, 3).forEach((line, index) => {
+          ctx.fillText(line, 74, 906 + index * 51);
+        });
+
+        let tagX = 74;
+        const tagY = 1058;
+        ctx.font = '800 19px "PingFang SC", "Microsoft YaHei", sans-serif';
+        type.tags.forEach((tag) => {
+          const width = ctx.measureText(tag).width + 35;
+          ctx.strokeStyle = "rgba(17,17,17,0.5)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(tagX, tagY, width, 42);
+          ctx.fillStyle = "#111111";
+          ctx.fillText(tag, tagX + 17, tagY + 29);
+          tagX += width + 10;
+        });
+
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(74, 1165);
+        ctx.lineTo(1006, 1165);
+        ctx.stroke();
+
+        ctx.fillStyle = "#111111";
+        ctx.font = '900 20px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText("靠近，不等于失去自己。", 74, 1222);
+        ctx.font = '700 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = "#5f5a50";
+        ctx.fillText("8 个关系瞬间，看见你如何靠近，也如何保护自己。", 74, 1262);
+
+        ctx.fillStyle = "#0d47d7";
+        ctx.fillRect(74, 1310, 932, 62);
+        ctx.fillStyle = "#fff7e8";
+        ctx.font = '900 20px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText("测测你的关系边界类型", 96, 1349);
+        ctx.font = '800 16px "Arial Narrow", "Microsoft YaHei", sans-serif';
+        ctx.fillText("BOUNDARY LAB · 2026", 768, 1349);
+
+        return canvas.toDataURL("image/jpeg", 0.94);
+      }
+
+      function openCard() {
+        if (!currentResultKey) return;
+        modalReturnFocus = document.activeElement;
+        shareImage.src = createResultCard();
+        shareModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        closeShareModal.focus();
+      }
+
+      function closeCard() {
+        shareModal.hidden = true;
+        document.body.style.overflow = "";
+        if (modalReturnFocus) modalReturnFocus.focus();
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          return copied;
+        }
+      }
+
+      async function shareTest() {
+        const type = TYPES[currentResultKey];
+        const shareData = {
+          title: "你的关系边界，是哪一种？",
+          text: `我测出来是「${type.name}」，你的关系边界是哪一种？`,
+          url: window.location.href.split("#")[0]
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+
+        const copied = await copyText(`${shareData.text}\n${shareData.url}`);
+        showToast(copied ? "测试链接已复制" : "请复制浏览器地址栏中的链接");
+      }
+
+      startButton.addEventListener("click", startTest);
+      backButton.addEventListener("click", goBack);
+      restartButton.addEventListener("click", () => {
+        currentQuestion = 0;
+        answers = [];
+        currentResultKey = null;
+        setScreen("welcome");
+      });
+      shareCardButton.addEventListener("click", openCard);
+      shareTestButton.addEventListener("click", shareTest);
+      closeShareModal.addEventListener("click", closeCard);
+      shareModal.addEventListener("click", (event) => {
+        if (event.target === shareModal) closeCard();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !shareModal.hidden) closeCard();
+      });
+    })();
+  </script>
+</body>
+</html>
